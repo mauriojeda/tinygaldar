@@ -111,12 +111,12 @@ export function fondo() {
       vec2 w=vMundo.xz; float h=altM(w); if(h>.02) discard; float r=roca(w,h), cer=smoothstep(60.,4.,vDist);
       vec3 are=mix(vec3(.62,.54,.40),vec3(.50,.42,.33),ruido(w*.9)); are*=.92+.10*sin((w.x*.8+w.y*.6)*7.+ruido(w*.7)*6.)*cer; are*=.9+.2*ruido(w*23.)*cer;
       float ma=smoothstep(.62,.75,ruido(w*.21+40.))*smoothstep(-1.,-1.9,h); are=mix(are,vec3(.62,.36,.36)*(.7+.6*ruido(w*9.)),ma*.65); // maërl
-      vec3 roc=mix(vec3(.13,.10,.10),vec3(.27,.21,.15),ruido(w*1.9)); float al=ruido(w*3.3+7.); roc=mix(roc,vec3(.19,.22,.11),smoothstep(.5,.7,al)*.65); roc=mix(roc,vec3(.52,.27,.16),smoothstep(.70,.8,ruido(w*5.1+3.))*.8*cer); roc=mix(roc,vec3(.52,.35,.46),smoothstep(.82,.89,ruido(w*4.1+21.))*.6*cer);
+      vec3 roc=mix(vec3(.13,.10,.10),vec3(.27,.21,.15),ruido(w*1.9)); float al=ruido(w*3.3+7.); roc=mix(roc,vec3(.19,.22,.11),smoothstep(.5,.7,al)*.65); if(cer>0.){ roc=mix(roc,vec3(.52,.27,.16),smoothstep(.70,.8,ruido(w*5.1+3.))*.8*cer); roc=mix(roc,vec3(.52,.35,.46),smoothstep(.82,.89,ruido(w*4.1+21.))*.6*cer); }
       roc*=.7+.6*ruido(w*11.)*cer+.3*(1.-cer); diffuseColor.rgb=mix(are,roc,r);
       float dp=-h; diffuseColor.rgb*=mix(1.,.62,smoothstep(1.,7.,dp));
       // curvas de profundidad: 5, 10, 20 y 50 m (tinta blanca, solo a vista de pájaro)
       float lej=smoothstep(14.,60.,vDist), fw=fwidth(h)*1.4+1e-4; float cu=0.; cu=max(cu,1.-smoothstep(0.,fw,abs(h+.5))); cu=max(cu,1.-smoothstep(0.,fw,abs(h+1.))); cu=max(cu,1.-smoothstep(0.,fw,abs(h+2.))); cu=max(cu,1.-smoothstep(0.,fw,abs(h+5.))); 
-      vec2 k=w*.9; float t=tiempo*.7; float ca=pow(1.-abs(ruido(k*1.7+vec2(t*.6,t*.3))-ruido(k*1.7-vec2(t*.4,t*.5)+9.)),9.);`),
+      vec2 k=w*.9; float t=tiempo*.7; float ca=0.; if(vDist<70.) ca=pow(1.-abs(ruido(k*1.7+vec2(t*.6,t*.3))-ruido(k*1.7-vec2(t*.4,t*.5)+9.)),9.);`),
       '#include <opaque_fragment>', `
       outgoingLight+=diffuseColor.rgb*ca*vec3(.9,1.2,1.05)*1.4*(1.-lej*.8)*smoothstep(-14.,-1.,vMundo.y)*max(normalize(cross(dFdx(vMundo),dFdy(vMundo))).y,0.);
       outgoingLight=mix(outgoingLight,vec3(.9,1.,1.),cu*lej*.55); outgoingLight*=mix(vec3(1.),vec3(.34,.80,1.0),mix(.72,1.,lej)); vec3 az=mix(vec3(.05,.50,.56),mix(vec3(.02,.24,.44),vec3(.006,.05,.17),smoothstep(1.8,6.,dp)),smoothstep(.1,2.2,dp)); outgoingLight=mix(outgoingLight,az,lej*mix(.55,.84,smoothstep(.4,4.,dp)));

@@ -59,7 +59,7 @@ async function inicio() {
   const L = () => T[idioma], txt = s => s[idioma];
   for (const s of [...S, ...M]) { const e = s.e = crea('button', s.x.grande ? 'grande' : '', ICONOS[s.icono] || ''); e.append(crea('span')); e.tabIndex = -1; e.onclick = () => ir(s); $('#rotulos').append(e); }
 
-  function ir(s, abre = true) { ctl.autoRotate = false; elegido = s; if (s.c === 'mar' && !buceo) return cambiaMar(true, s); if (s.c !== 'mar' && buceo) return cambiaMar(false, s); vuela({ ...s.ojo, d: s.ojo.d * (alto() ? 1.55 : 1) }); if (abre) pintaFicha(); if (movil || innerWidth < 760) cierraPanel(); marca(); }
+  function ir(s, abre = true) { ctl.autoRotate = false; elegido = s; if (s.c === 'mar' && !buceo) return cambiaMar(true, s); if (s.c !== 'mar' && buceo) return cambiaMar(false, s); vuela({ ...s.ojo, d: s.ojo.d * (alto() ? 1.55 : 1) }); if (abre) pintaFicha(); if (innerWidth < 1250) cierraPanel(); marca(); }
   const marca = () => document.querySelectorAll('.lista button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === elegido?.id));
   function pintaFicha() {
     const f = $('#ficha'), s = elegido; f.hidden = !s; document.body.classList.toggle('con-ficha', !!s); if (!s) return; const l = L(), g = crea('div', 'acc'); f.replaceChildren(); const ar = crea('div', 'arriba'), h2 = crea('h2'), x = crea('button', 'x', '×'); h2.textContent = txt(s)[0]; x.setAttribute('aria-label', l.cerrar); x.onclick = () => { elegido = null; pintaFicha(); marca(); }; ar.append(h2, x); f.append(ar);
@@ -100,7 +100,7 @@ async function inicio() {
     if (!quieto && !prueba) { const o = $('#ola'); o.classList.remove('va'); void o.offsetWidth; o.classList.add('va'); }
     setTimeout(() => {
       if (v && !sub) { sub = new Submarino(R, movil); esc.add(sub.o); } buceo = v; U.buceo.value = v ? 1 : 0; lecho.visible = v; sub.o.visible = v; document.body.classList.toggle('agua', v); limites(); vuelo = null; ctl.autoRotate = false; r.shadowMap.needsUpdate = true; sombraDe = null;
-      if (v) { const g = destino || null; if (g) { pone({ ...g.ojo, d: g.ojo.d * 3.2, po: 1.15 }); ir(g); } else { pone({ ...general(), d: general().d * 1.25 }); vuela(general()); elegido = null; pintaFicha(); } if (innerWidth >= 760 || !destino) abrePanel('mar'); }
+      if (v) { const g = destino || null; if (g) { pone({ ...g.ojo, d: g.ojo.d * 3.2, po: 1.15 }); ir(g); } else { pone({ ...general(), d: general().d * 1.25 }); vuela(general()); elegido = null; pintaFicha(); } if (!destino || innerWidth >= 1250) abrePanel('mar'); }
       else { if (destino) { pone({ ...destino.ojo, d: destino.ojo.d * 4 }); ir(destino); } else { pone({ ...S.find(s => s.id === 'bucear').ojo, d: 200 }); vuela(general(), 2400); elegido = null; pintaFicha(); } cierraPanel(); } textos();
     }, quieto || prueba ? 0 : 430);
   }
@@ -114,7 +114,7 @@ async function inicio() {
   function encuadra(k) { if (buceo || k === 'ver') return; const q = S.filter(s => s.c === k), caja = new THREE.Box3().setFromPoints(q.filter(s => k !== 'comer' && k !== 'museos' || s.lo > -15.658 && s.la < 28.15).map(s => s.p)), t = caja.getCenter(new V3()), g = caja.getSize(new V3()); ctl.autoRotate = false; vuela({ t, d: Math.max(38, Math.hypot(g.x, g.z) * (alto() ? 3.6 : 2.1)), az: k === 'playas' ? -2.3 : .35, po: k === 'playas' ? .85 : .82 }); }
   function pintaVivo() { const l = L(), a = directo.estado.aviones === 'ok' ? l.aviones(directo.av.size) : directo.estado.aviones ? l.sinA : '…', b = directo.estado.barcos === 'ok' ? l.barcos(directo.ba.size) : directo.estado.barcos === 'sin_clave' ? '' : directo.estado.barcos ? (innerWidth < 760 ? '' : l.sinB) : '', v = $('#vivo'); v.innerHTML = '<i></i><span></span>'; v.lastChild.textContent = [a, b].filter(Boolean).join(' · '); v.title = l.directo; v.classList.toggle('mudo', directo.estado.aviones !== 'ok' && directo.estado.barcos !== 'ok'); if (panel === 'vivo') abrePanel('vivo'); }
   $('#idioma').onclick = () => { idioma = idioma === 'es' ? 'en' : 'es'; try { localStorage.setItem('idioma', idioma); } catch { } const p = panel; textos(); if (p) abrePanel(p); };
-  $('#vivo').onclick = () => panel === 'vivo' ? cierraPanel() : abrePanel('vivo'); $('#datos').onclick = () => panel === 'datos' ? cierraPanel() : abrePanel('datos'); $('#vista').onclick = () => { elegido = null; pintaFicha(); marca(); if (innerWidth < 760 || !buceo) cierraPanel(); vuela(general()); ctl.autoRotate = !quieto && !buceo; };
+  $('#vivo').onclick = () => panel === 'vivo' ? cierraPanel() : abrePanel('vivo'); $('#datos').onclick = () => panel === 'datos' ? cierraPanel() : abrePanel('datos'); $('#vista').onclick = () => { elegido = null; pintaFicha(); marca(); if (buceo) abrePanel('mar'); else cierraPanel(); vuela(general()); ctl.autoRotate = !quieto && !buceo; };
   addEventListener('keydown', e => { if (e.key === 'Escape') { if (elegido) { elegido = null; pintaFicha(); marca(); } else cierraPanel(); } });
   ctl.addEventListener('start', () => { vuelo = null; ctl.autoRotate = false; }); lienzo.addEventListener('wheel', () => { vuelo = null; ctl.autoRotate = false; }, { passive: true });
 
