@@ -63,7 +63,7 @@ export const SUELO = `
     s=capa(niveles[1],t*2.,dx*2.,dy*2.,centro[1]); c=c*(1.-s.a)+lin(s);
     s=capa(niveles[2],t*4.,dx*4.,dy*4.,centro[2]); c=c*(1.-s.a)+lin(s);
     s=capa(niveles[3],t*8.,dx*8.,dy*8.,centro[3]); c=c*(1.-s.a)+lin(s);
-    return c; }
+    return c*(1.+1.5*exp(-dot(c,vec3(.33))*16.))+.006; } // aclara las sombras que ya trae la foto
 `;
 
 // Cada material escribe además normal + identificador + distancia: con eso se dibuja la tinta.

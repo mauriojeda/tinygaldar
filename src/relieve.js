@@ -77,17 +77,16 @@ export function mar() {
       if(buceo>.5){ // de cristal: solo quedan unos trazos de espuma
         float br=ruido(w*vec2(.5,1.7)+vec2(t*.2,-t*.5)); if(!bajo&&(br<.945||vDist>900.)&&prof>.05) discard; }
       vec2 on=vec2(ruido(w*.55+vec2(t*.35,-t*.5)),ruido(w*.55+vec2(-t*.4,t*.3)))-.5; vec3 o=suelo(w+on*.5);
-      float esp=smoothstep(.10,.50,dot(o,vec3(.33))), D=smoothstep(0.,2.4,prof);
-      vec3 ag=mix(vec3(.05,.46,.52),vec3(.012,.17,.33),smoothstep(0.,1.5,prof)); ag=mix(ag,vec3(.008,.075,.20),smoothstep(1.2,4.5,prof)); ag=mix(ag,o*vec3(.9,1.5,1.6)+ag*.45,.42*(1.-D));
+      float esp=smoothstep(.13,.45,min(o.r,min(o.g,o.b))), D=smoothstep(0.,2.4,prof);
+      vec3 ag=mix(vec3(.05,.46,.52),vec3(.006,.19,.33),smoothstep(0.,1.5,prof)); ag=mix(ag,vec3(.004,.095,.20),smoothstep(1.2,4.5,prof)); ag=mix(ag,o*vec3(.9,1.5,1.6)+ag*.45,.42*(1.-D));
       float fr=ruido(w*1.1+vec2(0.,-t*.7))*.6+ruido(w*2.7-vec2(t*.3,t*.6))*.4;
       // la rompiente real de la foto, animada, y ribetes que llegan a la orilla
-      float hilo=1.-abs(ruido(w*2.1+vec2(t*.25,-t*.35))*2.-1.); float espuma=esp*smoothstep(.34,.70,fr*.8+esp*.26+hilo*.22+.08*sin(t*1.1+w.y*.35)); espuma=max(espuma,esp*.42); float ri=fract(prof*2.2+t*.16+ruido(w*.5)*.7); espuma=max(espuma,smoothstep(.5,.03,prof)*smoothstep(.86,.95,ri)*step(.32,fr)*.85);
+      float hilo=1.-abs(ruido(w*2.1+vec2(t*.25,-t*.35))*2.-1.); float espuma=esp*smoothstep(.34,.70,fr*.8+esp*.26+hilo*.22+.08*sin(t*1.1+w.y*.35)); espuma=max(espuma,esp*.42); float ri=fract(prof*2.2+t*.16+ruido(w*.5)*.7); espuma=max(espuma,smoothstep(.26,.03,prof)*smoothstep(.88,.93,ri)*smoothstep(.36,.40,fr)*.9);
       diffuseColor.rgb=mix(ag,vec3(.93,.98,1.),buceo>.5?1.:espuma);
       float bor=smoothstep(.92,.99,ruido(w*vec2(.45,1.3)+vec2(t*.1,-t*.45)))*smoothstep(900.,120.,vDist)*D; diffuseColor.rgb+=bor*.30;
       if(bajo){ float ca=smoothstep(.55,1.,OL(w*1.6)); vec3 vd=normalize(vMundo-ojo); float ven=smoothstep(.55,.8,vd.y); diffuseColor.rgb=mix(vec3(.02,.20,.30),vec3(.65,.95,.95),ven*.75+ca*.35); }`),
       '#include <normal_fragment_maps>', `
-      vec2 ww=vMundo.xz; float e=.12, amp=mix(.5,.10,smoothstep(60.,500.,vDist)); float a0=OL(ww),ax=OL(ww+vec2(e,0.)),az=OL(ww+vec2(0.,e));
-      vec3 nw=normalize(vec3(-(ax-a0)/e*amp*.3,1.,-(az-a0)/e*amp*.3)); normal=normalize((viewMatrix*vec4(nw,0.)).xyz);`),
+      vec2 ww=vMundo.xz; float e=.12, amp=mix(.5,.10,smoothstep(60.,500.,vDist)); vec3 nw=vec3(0.,1.,0.); if(vDist<760.){ float a0=OL(ww),ax=OL(ww+vec2(e,0.)),az=OL(ww+vec2(0.,e)); nw=normalize(vec3(-(ax-a0)/e*amp*.3,1.,-(az-a0)/e*amp*.3)); } normal=normalize((viewMatrix*vec4(nw,0.)).xyz);`),
       '#include <opaque_fragment>', `vec3 vv=normalize(ojo-vMundo); vec3 hh=normalize(vv+sol); if(!bajo){ outgoingLight+=cielo*pow(1.-max(dot(vv,nw),0.),4.)*.5; outgoingLight+=vec3(1.,.97,.88)*smoothstep(.965,.985,dot(hh,nw))*smoothstep(500.,60.,vDist)*.9; } else outgoingLight=diffuseColor.rgb;
       #include <opaque_fragment>`);
   });
