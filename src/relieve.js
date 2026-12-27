@@ -109,10 +109,12 @@ export function fondo() {
       float pa=${s0}*exp2(position.y), re=pa*2.; vec2 q=(floor(foco/re+.5)*re+position.xz*pa); q=clamp(q,vec2(${-LX / 2},${-LZ / 2}),vec2(${LX / 2},${LZ / 2})); vec3 transformed=vec3(q.x,fondoY(q)-position.y*.012,q.y);`);
     s.fragmentShader = pon(pon(pon(s.fragmentShader, '#include <common>', '#include <common>\n' + FONDO), '#include <map_fragment>', `
       vec2 w=vMundo.xz; float h=altM(w); if(h>.02) discard; float r=roca(w,h), cer=smoothstep(60.,4.,vDist);
-      vec3 are=mix(vec3(.62,.54,.40),vec3(.50,.42,.33),ruido(w*.9)); are*=.92+.10*sin((w.x*.8+w.y*.6)*7.+ruido(w*.7)*6.)*cer; are*=.9+.2*ruido(w*23.)*cer;
-      float ma=smoothstep(.62,.75,ruido(w*.21+40.))*smoothstep(-1.,-1.9,h); are=mix(are,vec3(.62,.36,.36)*(.7+.6*ruido(w*9.)),ma*.65); // maërl
-      vec3 roc=mix(vec3(.13,.10,.10),vec3(.27,.21,.15),ruido(w*1.9)); float al=ruido(w*3.3+7.); roc=mix(roc,vec3(.19,.22,.11),smoothstep(.5,.7,al)*.65); if(cer>0.){ roc=mix(roc,vec3(.52,.27,.16),smoothstep(.70,.8,ruido(w*5.1+3.))*.8*cer); roc=mix(roc,vec3(.52,.35,.46),smoothstep(.82,.89,ruido(w*4.1+21.))*.6*cer); }
-      roc*=.7+.6*ruido(w*11.)*cer+.3*(1.-cer); diffuseColor.rgb=mix(are,roc,r);
+      vec3 are=vec3(.52,.44,.34),roc=vec3(.21,.18,.12); if(vDist<110.){
+      are=mix(vec3(.62,.54,.40),vec3(.50,.42,.33),ruido(w*.9)); are*=.92+.10*sin((w.x*.8+w.y*.6)*7.+ruido(w*.7)*6.)*cer; are*=.9+.2*ruido(w*23.)*cer;
+      float ma=smoothstep(.62,.75,ruido(w*.21+40.))*smoothstep(-1.,-1.9,h); are=mix(are,vec3(.62,.36,.36)*(.7+.6*ruido(w*9.)),ma*.65); /* maërl */
+      roc=mix(vec3(.13,.10,.10),vec3(.27,.21,.15),ruido(w*1.9)); float al=ruido(w*3.3+7.); roc=mix(roc,vec3(.19,.22,.11),smoothstep(.5,.7,al)*.65); if(cer>0.){ roc=mix(roc,vec3(.52,.27,.16),smoothstep(.70,.8,ruido(w*5.1+3.))*.8*cer); roc=mix(roc,vec3(.52,.35,.46),smoothstep(.82,.89,ruido(w*4.1+21.))*.6*cer); }
+      roc*=.7+.6*ruido(w*11.)*cer+.3*(1.-cer); }
+      diffuseColor.rgb=mix(are,roc,r);
       float dp=-h; diffuseColor.rgb*=mix(1.,.62,smoothstep(1.,7.,dp));
       // curvas de profundidad: 5, 10, 20 y 50 m (tinta blanca, solo a vista de pájaro)
       float lej=smoothstep(14.,60.,vDist), fw=fwidth(h)*1.4+1e-4; float cu=0.; cu=max(cu,1.-smoothstep(0.,fw,abs(h+.5))); cu=max(cu,1.-smoothstep(0.,fw,abs(h+1.))); cu=max(cu,1.-smoothstep(0.,fw,abs(h+2.))); cu=max(cu,1.-smoothstep(0.,fw,abs(h+5.))); 

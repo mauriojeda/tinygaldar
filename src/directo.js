@@ -32,7 +32,7 @@ export class Directo {
       const [x, z, fuera] = this.encaja(X, Z), y = esAv ? 9 + 150 * (1 - Math.exp(-Math.max(d.alt, 0) / 3600)) : fuera ? 0 : .02, p = e.m.position; e.fuera = fuera; e.km = Math.hypot(X, Z) / 100;
       if (e.nuevo) { p.set(x, y, z); e.nuevo = 0; } else { p.x += (x - p.x) * s; p.y += (y - p.y) * s; p.z += (z - p.z) * s; }
       const g = -(d.rumbo || 0) * Math.PI / 180; e.m.rotation.set(esAv ? THREE.MathUtils.clamp((d.sube || 0) / 600, -.2, .2) : Math.sin(t * .001 + x) * .02, g, esAv ? 0 : Math.sin(t * .0013 + z) * .04, 'YXZ');
-      if (esAv) { e.m.scale.setScalar(THREE.MathUtils.clamp(D * .024, 3, 24)); for (const h of e.m.userData.helices) h.rotation.z = t * .04; } else { e.k ??= e.m.scale.x; e.m.scale.setScalar(Math.max(e.k * (fuera ? .8 : 1), THREE.MathUtils.clamp(D * .016, 1, 15))); }
+      if (esAv) { e.m.scale.setScalar(THREE.MathUtils.clamp(D * .024, 3, 24)); for (const h of e.m.userData.helices) h.rotation.z = t * .04; } else { e.k ??= e.m.scale.x; e.m.scale.setScalar(Math.max(e.k * (fuera ? .8 : 1), THREE.MathUtils.clamp(D * .023, 1, 28))); }
     }
   }
 }
