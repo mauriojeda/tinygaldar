@@ -4,42 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gáldar en miniatura</title>
-<meta name="claude:search" content="Maqueta 3D interactiva de Gáldar, Gran Canaria: mapa en miniatura con relieve, casas, costa y volcán reales. Se gira, se cambia la hora del día y se pasa de foto a anime y a tinta manga. Mapa diorama, tiny map, tilt-shift.">
-<meta name="description" content="Maqueta 3D interactiva de Gáldar, Gran Canaria: relieve, calles y casas reales, con acabado de foto, anime o tinta manga.">
+<meta name="description" content="Maqueta 3D de Gáldar, Gran Canaria, en estilo anime: museos, playas, restaurantes y guaguas, aviones y barcos en directo, y un modo submarino para ver el fondo de la costa. Hecha por Mau Ojeda.">
+<meta name="author" content="Mau Ojeda">
 <meta property="og:title" content="Gáldar en miniatura">
-<meta property="og:description" content="El casco, el Pico y la costa de Gáldar en una maqueta 3D que puedes girar, iluminar y convertir en manga.">
+<meta property="og:description" content="La ciudad, el Pico, las playas y el fondo del mar de Gáldar en una maqueta 3D de aire anime.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tinygaldar.vercel.app/portada.jpg">
 <meta property="og:url" content="https://tinygaldar.vercel.app/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ItsMauOjeda">
 <meta name="theme-color" content="#8fd0e6">
+<link rel="canonical" href="https://tinygaldar.vercel.app/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%238fd0e6'/><path d='M3 26 14 8l4 5 3-3 8 16z' fill='%23fff' stroke='%2317131f' stroke-width='2.4' stroke-linejoin='round'/></svg>">
 <link rel="preload" href="./fuentes/reggae.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/src/estilo.css">
 </head>
 <body>
-<canvas id="lienzo" aria-label="Maqueta 3D de Gáldar. Arrastra para girar y usa la rueda o dos dedos para acercarte."></canvas>
+<canvas id="lienzo" tabindex="0" aria-label="Maqueta 3D de Gáldar"></canvas>
 <div id="rotulos"></div>
 <header>
   <h1>Gáldar</h1>
   <p class="kana" aria-hidden="true">ガルダル</p>
 </header>
-<nav id="lugares" aria-label="Lugares"></nav>
-<section id="ficha" hidden aria-live="polite"><button id="cerrar" aria-label="Cerrar ficha">×</button><h2></h2><p></p></section>
-<div id="mandos">
-  <div class="acabado">
-    <div class="puntas"><button data-m="0">Foto</button><button data-m="1">Anime</button><button data-m="2">Tinta</button></div>
-    <input id="modo" type="range" min="0" max="2" step="0.01" value="1" aria-label="Acabado, de foto a tinta">
-  </div>
-  <div class="hora">
-    <label for="hora">Hora <output id="reloj">10:30</output></label>
-    <input id="hora" type="range" min="6" max="23" step="0.05" value="10.5">
-  </div>
-  <button id="vista">Vista general</button>
+<div id="hondura" hidden><i></i><b>0</b><span>m</span></div>
+<section id="ficha" hidden aria-live="polite"></section>
+<div id="derecha">
+  <aside id="panel" hidden></aside>
+  <nav id="cats"></nav>
 </div>
-<footer>Datos: PNOA, MDT e IGN Base, <a href="https://www.scne.es">CC BY 4.0 scne.es</a>. Alturas de edificios estimadas.</footer>
+<div id="pie">
+  <button id="vivo" aria-expanded="false"></button>
+  <button id="vista"></button>
+  <p id="firma"><span></span> <a href="https://x.com/ItsMauOjeda" target="_blank" rel="noopener">Mau Ojeda <b>@ItsMauOjeda</b></a></p>
+  <button id="datos" class="llano"></button>
+  <button id="idioma" class="llano"></button>
+</div>
+<div id="ola" aria-hidden="true"></div>
 <div id="carga" role="status"><b>Gáldar</b><i><s></s></i><span>Levantando la maqueta…</span></div>
 <script type="module" src="/src/main.js"></script>
 </body>
