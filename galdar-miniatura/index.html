@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gáldar en miniatura</title>
+<meta name="claude:search" content="Maqueta 3D interactiva de Gáldar, Gran Canaria: mapa en miniatura con relieve, casas, costa y volcán reales. Se gira, se cambia la hora del día y se pasa de foto a anime y a tinta manga. Mapa diorama, tiny map, tilt-shift.">
+<meta name="description" content="Maqueta 3D interactiva de Gáldar, Gran Canaria: relieve, calles y casas reales, con acabado de foto, anime o tinta manga.">
+<meta property="og:title" content="Gáldar en miniatura">
+<meta property="og:description" content="El casco, el Pico y la costa de Gáldar en una maqueta 3D que puedes girar, iluminar y convertir en manga.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8fd0e6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%238fd0e6'/><path d='M3 26 14 8l4 5 3-3 8 16z' fill='%23fff' stroke='%2317131f' stroke-width='2.4' stroke-linejoin='round'/></svg>">
+<link rel="preload" href="./fuentes/reggae.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/index-DD-TjQhQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CRiF0yiU.css">
+</head>
+<body>
+<canvas id="lienzo" aria-label="Maqueta 3D de Gáldar. Arrastra para girar y usa la rueda o dos dedos para acercarte."></canvas>
+<div id="rotulos"></div>
+<header>
+  <h1>Gáldar</h1>
+  <p class="kana" aria-hidden="true">ガルダル</p>
+</header>
+<nav id="lugares" aria-label="Lugares"></nav>
+<section id="ficha" hidden aria-live="polite"><button id="cerrar" aria-label="Cerrar ficha">×</button><h2></h2><p></p></section>
+<div id="mandos">
+  <div class="acabado">
+    <div class="puntas"><button data-m="0">Foto</button><button data-m="1">Anime</button><button data-m="2">Tinta</button></div>
+    <input id="modo" type="range" min="0" max="2" step="0.01" value="1" aria-label="Acabado, de foto a tinta">
+  </div>
+  <div class="hora">
+    <label for="hora">Hora <output id="reloj">10:30</output></label>
+    <input id="hora" type="range" min="6" max="23" step="0.05" value="10.5">
+  </div>
+  <button id="vista">Vista general</button>
+</div>
+<footer>Datos: PNOA, MDT e IGN Base, <a href="https://www.scne.es">CC BY 4.0 scne.es</a>. Alturas de edificios estimadas.</footer>
+<div id="carga" role="status"><b>Gáldar</b><i><s></s></i><span>Levantando la maqueta…</span></div>
+</body>
+</html>
