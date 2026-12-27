@@ -9,13 +9,15 @@
 <meta property="og:title" content="Gáldar en miniatura">
 <meta property="og:description" content="El casco, el Pico y la costa de Gáldar en una maqueta 3D que puedes girar, iluminar y convertir en manga.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="./portada.jpg">
+<meta property="og:image" content="https://tinygaldar.vercel.app/portada.jpg">
+<meta property="og:url" content="https://tinygaldar.vercel.app/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#8fd0e6">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%238fd0e6'/><path d='M3 26 14 8l4 5 3-3 8 16z' fill='%23fff' stroke='%2317131f' stroke-width='2.4' stroke-linejoin='round'/></svg>">
 <link rel="preload" href="./fuentes/reggae.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="./assets/index-DD-TjQhQ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CRiF0yiU.css">
+<link rel="stylesheet" href="/src/estilo.css">
 </head>
 <body>
 <canvas id="lienzo" aria-label="Maqueta 3D de Gáldar. Arrastra para girar y usa la rueda o dos dedos para acercarte."></canvas>
@@ -39,5 +41,6 @@
 </div>
 <footer>Datos: PNOA, MDT e IGN Base, <a href="https://www.scne.es">CC BY 4.0 scne.es</a>. Alturas de edificios estimadas.</footer>
 <div id="carga" role="status"><b>Gáldar</b><i><s></s></i><span>Levantando la maqueta…</span></div>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>

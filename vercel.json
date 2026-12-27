@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": { "api/barcos.js": { "maxDuration": 25 } },
+  "redirects": [
+    { "source": "/galdar-miniatura", "destination": "/", "permanent": false },
+    { "source": "/galdar-miniatura/:resto*", "destination": "/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(datos|fuentes)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] }
+  ]
+}
