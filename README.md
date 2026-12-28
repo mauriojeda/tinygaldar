@@ -6,7 +6,7 @@ Hecha por Mau Ojeda, [@ItsMauOjeda](https://x.com/ItsMauOjeda).
 
 - 7.900 edificios con su planta, pisos y época reales, relieve y costa reales
 - Museos, restaurantes, playas (21) y transporte público, con búsqueda
-- Aviones y barcos en directo
+- Aviones y barcos en directo, mareas y olas en cada playa
 - Modo submarino: fondo de la costa, cuevas, arcos, el pecio de El Agujero y bancos de peces
 - Español e inglés
 
@@ -18,15 +18,15 @@ Hecha por Mau Ojeda, [@ItsMauOjeda](https://x.com/ItsMauOjeda).
 
 Vercel detecta Vite y publica cada cambio de `main`. Las funciones de `api/` se despliegan solas.
 
-## Barcos en directo
+## Datos en directo
 
-Los aviones funcionan sin clave. Los barcos usan [aisstream.io](https://aisstream.io), que es gratis pero pide registrarse:
+No hace falta ninguna clave.
 
-1. Crea una cuenta y una API key en aisstream.io.
-2. En Vercel, abre el proyecto → Settings → Environment Variables y añade `AISSTREAM_API_KEY`.
-3. Vuelve a desplegar.
+- **Aviones:** `api/aviones.js` consulta adsb.lol.
+- **Barcos:** el navegador pregunta a la red abierta [Open Waters AIS](https://openwaters.io/ais/), gratis para uso no comercial. La cobertura depende de las antenas que haya cerca.
+- **Mareas y olas:** `api/mar.js` une las mareas oficiales del Instituto Hidrográfico de la Marina (Puerto de las Nieves) y la previsión de Open-Meteo. `src/oleaje.js` calcula lo que llega a cada playa según lo abierta que esté a la dirección de la ola (`src/abrigo.js`, generado con la costa real).
 
-Sin la clave la web funciona igual y avisa de que los barcos no están conectados. No pongas nunca la clave en el código.
+Las olas por playa son una estimación, no una medida: no sirven para decidir si es seguro bañarse.
 
 ## Qué hay dentro
 
@@ -38,9 +38,10 @@ Sin la clave la web funciona igual y avisa de que los barcos no están conectado
 | `src/casas.js` | Edificios y fachadas |
 | `src/piezas.js` | Iglesia, faro, molinos, plantas, aviones, barcos y la ola de El Frontón |
 | `src/submarino.js` | Cuevas, pecio, corales, peces y buceadores |
+| `src/oleaje.js` | Mareas y olas en cada playa |
 | `src/directo.js` | Tráfico real en el mapa |
 | `src/acabado.js` | Tinta, trama y color anime |
-| `api/` | Funciones que consultan aviones y barcos |
+| `api/` | Funciones que consultan aviones, mareas y olas |
 | `pipeline/` | Guiones con los que se generaron los datos de `public/datos` |
 
 Para añadir o corregir un sitio basta con editar `src/lugares.js`.
@@ -50,7 +51,8 @@ Para añadir o corregir un sitio basta con editar `src/lugares.js`.
 - Relieve MDT05, ortofoto PNOA y curvas e isóbatas: IGN, CC BY 4.0 [scne.es](https://www.scne.es)
 - Batimetría mar adentro: EMODnet Bathymetry
 - Edificios: Dirección General del Catastro (servicio INSPIRE)
-- Aviones: [adsb.lol](https://adsb.lol) (ODbL). Barcos: aisstream.io
+- Aviones: [adsb.lol](https://adsb.lol) (ODbL). Barcos: [Open Waters AIS](https://openwaters.io/ais/) y [AISHub contributors](https://www.aishub.net)
+- Mareas: © Instituto Hidrográfico de la Marina. Olas y viento: [Open-Meteo](https://open-meteo.com), CC BY 4.0
 
 ## Qué es estimado
 

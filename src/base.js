@@ -9,7 +9,7 @@ export const azar = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s 
 export const U = {
   tiempo: { value: 0 }, buceo: { value: 0 }, sol: { value: new THREE.Vector3(.24, .80, .55).normalize() }, cielo: { value: new THREE.Color('#bfe6f7') },
   baseC: { value: null }, mascara: { value: null }, alturas: { value: null }, niveles: { value: [null, null, null, null] }, centro: { value: [0, 1, 2, 3].map(() => new THREE.Vector3(-1e4, -1e4, 0)) },
-  merc: { value: new THREE.Vector4() }, mercZ: { value: new THREE.Vector3() }, ojo: { value: new THREE.Vector3() },
+  merc: { value: new THREE.Vector4() }, mercZ: { value: new THREE.Vector3() }, ojo: { value: new THREE.Vector3() }, oleaje: { value: null }, nivel: { value: 0 }, ola: { value: new THREE.Vector4(.26, .97, 11, 1.2) },
 };
 
 export const RUIDO = `

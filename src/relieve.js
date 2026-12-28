@@ -17,6 +17,7 @@ export class Terreno {
         float pe=smoothstep(.80,.56,nT.y); if(pe>.01){ float hx=vMundo.x+vMundo.z*.7, y=vMundo.y+ruido(vec2(hx*.35,2.))*.7; float ca=floor(y/.55), r=h21(vec2(ca,7.));
           vec3 ro=mix(vec3(.10,.075,.065),vec3(.34,.20,.13),smoothstep(.35,.95,r)); ro=mix(ro,vec3(.42,.33,.24),step(.84,h21(vec2(ca,3.)))); ro*=.62+.7*ruido(vec2(hx*2.4,y*3.4)); ro*=mix(.6,1.,smoothstep(0.,.16,fract(y/.55))); ro*=1.-.4*smoothstep(.78,.86,ruido(vec2(hx*1.7,ca*5.)));
           diffuseColor.rgb=mix(diffuseColor.rgb,mix(ro,diffuseColor.rgb*1.1,.32),pe*smoothstep(-.1,.25,vMundo.y)); }
+        float moj=smoothstep(.15,.03,vMundo.y); if(moj>0.) diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.085,.07,.06),vec3(.26,.21,.15),ruido(vMundo.xz*2.6))*(.8+.4*ruido(vMundo.xz*9.)),moj*.8); // franja que moja la marea
         if(mk.r>.5){ float f=(vMundo.x*.8+vMundo.z*.6)*1.4; float d=smoothstep(260.,40.,vDist); diffuseColor.rgb*=mix(1.,.90+.16*smoothstep(.0,.1,abs(fract(f)-.5)),d); }
         if(mk.g>.5) diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.03,.16,.15),.55)+smoothstep(.86,.95,ruido(vMundo.xz*vec2(2.,7.)+tiempo*.3))*.12;
       `);
@@ -57,7 +58,7 @@ export function bloque(R) {
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('tipo', new THREE.Float32BufferAttribute(T, 1));
   const m = conTinta(lamb({ side: THREE.DoubleSide }), '.3+vTipo*.1', s => {
-    s.vertexShader = pon(pon(s.vertexShader, '#include <common>', '#include <common>\nattribute float tipo;varying float vTipo;'), '#include <begin_vertex>', '#include <begin_vertex>\nvTipo=tipo;');
+    s.vertexShader = pon(pon(s.vertexShader, '#include <common>', '#include <common>\nattribute float tipo;varying float vTipo;uniform float nivel;'), '#include <begin_vertex>', '#include <begin_vertex>\nvTipo=tipo;if(tipo>.5&&position.y>.0)transformed.y+=nivel;');
     s.fragmentShader = pon(pon(s.fragmentShader, '#include <common>', '#include <common>\nvarying float vTipo;'), '#include <map_fragment>', `
       if(vTipo>.5&&buceo>.5) discard;
       float hx=vMundo.x+vMundo.z, y=vMundo.y+ruido(vec2(hx*.05,3.))*5.+ruido(vec2(hx*.3,9.))*.9; float c=floor(y/2.6), r=h21(vec2(c,7.)), f=fract(y/2.6);
@@ -72,22 +73,26 @@ export function bloque(R) {
 export function mar() {
   const g = new THREE.PlaneGeometry(LX, LZ, 1, 1); g.rotateX(-Math.PI / 2);
   const m = conTinta(lamb({ transparent: false, side: THREE.DoubleSide }), 'bajo?.0:.5', s => {
-    s.fragmentShader = pon(pon(pon(pon(s.fragmentShader, '#include <common>', '#include <common>\n' + SUELO + FONDO + '\n#define OL(p) (ruido((p)*.9+vec2(tiempo*.5,-tiempo*.8))+.5*ruido((p)*2.3-vec2(tiempo*.6,tiempo*.7)))'), '#include <map_fragment>', `
-      vec2 w=vMundo.xz; float t=tiempo; bool bajo=ojo.y<-.02; float prof=-altM(w); if(prof<-.35) discard;
+    s.fragmentShader = pon(pon(pon(pon(s.fragmentShader, '#include <common>', '#include <common>\nuniform sampler2D oleaje; uniform vec4 ola; uniform float nivel;\n' + SUELO + FONDO + '\n#define OL(p) (ruido((p)*.9+vec2(tiempo*.5,-tiempo*.8))+.5*ruido((p)*2.3-vec2(tiempo*.6,tiempo*.7)))'), '#include <map_fragment>', `
+      vec2 w=vMundo.xz; float t=tiempo; bool bajo=ojo.y<-.02; float prof=nivel-altM(w); if(prof<-.35) discard;
       if(buceo>.5){ // de cristal: solo quedan unos trazos de espuma
         float br=ruido(w*vec2(.5,1.7)+vec2(t*.2,-t*.5)); if(!bajo&&(br<.945||vDist>900.)&&prof>.05) discard; }
-      vec2 on=vec2(ruido(w*.55+vec2(t*.35,-t*.5)),ruido(w*.55+vec2(-t*.4,t*.3)))-.5; vec3 o=suelo(w+on*.5);
-      float esp=smoothstep(.13,.45,min(o.r,min(o.g,o.b))), D=smoothstep(0.,2.4,prof);
+      vec2 on=vec2(ruido(w*.55+vec2(t*.35,-t*.5)),ruido(w*.55+vec2(-t*.4,t*.3)))-.5; vec3 o=suelo(w+on*.5); float Hs=texture(oleaje,w/vec2(${LX},${LZ})+.5).r, pm=prof*10.; // altura de ola real (m) y profundidad (m)
+      float foto=smoothstep(.10,.42,min(o.r,min(o.g,o.b))), esp=foto*smoothstep(.7,2.4,Hs), D=smoothstep(0.,2.4,prof); o=mix(o,vec3(.10,.40,.42),foto*(1.-.35*smoothstep(.7,2.4,Hs))); // la espuma del día de la foto solo cuenta si hoy hay olas
       vec3 ag=mix(vec3(.05,.46,.52),vec3(.006,.19,.33),smoothstep(0.,1.5,prof)); ag=mix(ag,vec3(.004,.095,.20),smoothstep(1.2,4.5,prof)); ag=mix(ag,o*vec3(.9,1.5,1.6)+ag*.45,.42*(1.-D));
-      float fr=ruido(w*1.1+vec2(0.,-t*.7))*.6+ruido(w*2.7-vec2(t*.3,t*.6))*.4;
-      // la rompiente real de la foto, animada, y ribetes que llegan a la orilla
-      float hilo=1.-abs(ruido(w*2.1+vec2(t*.25,-t*.35))*2.-1.); float espuma=esp*smoothstep(.34,.70,fr*.8+esp*.26+hilo*.22+.08*sin(t*1.1+w.y*.35)); espuma=max(espuma,esp*.42); float ri=fract(prof*2.2+t*.16+ruido(w*.5)*.7); espuma=max(espuma,smoothstep(.26,.03,prof)*smoothstep(.88,.93,ri)*smoothstep(.36,.40,fr)*.9);
+      float fr=ruido(w*1.1+vec2(0.,-t*.7))*.6+ruido(w*2.7-vec2(t*.3,t*.6))*.4, hilo=1.-abs(ruido(w*2.1+vec2(t*.25,-t*.35))*2.-1.);
+      // rompe donde la profundidad ya no aguanta la ola: ancho y blancura salen de la previsión
+      float zona=smoothstep(1.4,.5,pm/max(Hs*1.28,.05))*smoothstep(.3,1.7,Hs), fase=fract(pm*.62/max(Hs,.6)+t/ola.z*1.25+ruido(w*.21)*.9);
+      float espuma=esp*smoothstep(.34,.70,fr*.8+esp*.26+hilo*.22)*.8; espuma=max(espuma,zona*smoothstep(.70,.80,fase*.72+fr*.42)); espuma=max(espuma,zona*smoothstep(.70,.84,fr*.62+hilo*.42)*min(.85,Hs*.4)); espuma=max(espuma,zona*.13*min(1.,Hs*.5));
+      float ri=fract(prof*2.2+t*.16+ruido(w*.5)*.7); espuma=max(espuma,smoothstep(.10+.10*min(Hs,1.6),.03,prof)*smoothstep(.88,.93,ri)*smoothstep(.36,.40,fr)*.9);
+      // trenes de olas en mar abierto, con su dirección, longitud y periodo reales
+      float lon=ola.z*ola.z*.156, cr=fract(dot(w,ola.xy)/lon-t/ola.z+(ruido(w*.045)-.5)*1.1); float lin=smoothstep(.80,.97,cr)*smoothstep(1.,.985,cr)*smoothstep(.42,.62,ruido(w*.06+vec2(t*.02,0.)))*smoothstep(.5,2.4,Hs)*smoothstep(1100.,260.,vDist)*(1.-zona); ag=mix(ag,ag*1.5+vec3(.06,.13,.14),lin*.8); ag*=1.-.16*smoothstep(.45,.75,cr)*(1.-smoothstep(.75,.82,cr))*smoothstep(.8,2.4,Hs)*(1.-zona);
       diffuseColor.rgb=mix(ag,vec3(.93,.98,1.),buceo>.5?1.:espuma);
       float bor=smoothstep(.92,.99,ruido(w*vec2(.45,1.3)+vec2(t*.1,-t*.45)))*smoothstep(900.,120.,vDist)*D; diffuseColor.rgb+=bor*.30;
       if(bajo){ float ca=smoothstep(.55,1.,OL(w*1.6)); vec3 vd=normalize(vMundo-ojo); float ven=smoothstep(.55,.8,vd.y); diffuseColor.rgb=mix(vec3(.02,.20,.30),vec3(.65,.95,.95),ven*.75+ca*.35); }`),
       '#include <normal_fragment_maps>', `
       vec2 ww=vMundo.xz; float e=.12, amp=mix(.5,.10,smoothstep(60.,500.,vDist)); vec3 nw=vec3(0.,1.,0.); if(vDist<760.){ float a0=OL(ww),ax=OL(ww+vec2(e,0.)),az=OL(ww+vec2(0.,e)); nw=normalize(vec3(-(ax-a0)/e*amp*.3,1.,-(az-a0)/e*amp*.3)); } normal=normalize((viewMatrix*vec4(nw,0.)).xyz);`),
-      '#include <opaque_fragment>', `vec3 vv=normalize(ojo-vMundo); vec3 hh=normalize(vv+sol); if(!bajo){ outgoingLight+=cielo*pow(1.-max(dot(vv,nw),0.),4.)*.5; outgoingLight+=vec3(1.,.97,.88)*smoothstep(.965,.985,dot(hh,nw))*smoothstep(500.,60.,vDist)*.9; } else outgoingLight=diffuseColor.rgb;
+      '#include <opaque_fragment>', `vec3 vv=normalize(ojo-vMundo); vec3 hh=normalize(vv+sol); if(!bajo){ outgoingLight+=cielo*pow(1.-max(dot(vv,nw),0.),4.)*.5; outgoingLight+=vec3(1.,.97,.88)*smoothstep(.9925,.9965,dot(hh,nw))*smoothstep(500.,60.,vDist)*.75; } else outgoingLight=diffuseColor.rgb;
       #include <opaque_fragment>`);
   });
   const mesh = new THREE.Mesh(g, m); mesh.position.y = .02; mesh.receiveShadow = true; return mesh;

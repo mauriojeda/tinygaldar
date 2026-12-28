@@ -48,14 +48,28 @@ h1{font-size:clamp(42px,5.6vw,76px);transform:skewX(-6deg)}
 .punto{width:16px;height:16px;border-radius:50%;border:2px solid var(--tinta);flex:none;margin:0 5px}
 .x{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;flex:none}
 
-#ficha{position:fixed;left:var(--s);top:50%;transform:translateY(-50%);width:min(320px,calc(100vw - 32px));background:var(--papel);border:3px solid var(--tinta);border-radius:5px;padding:18px 20px 20px;z-index:3}
+#ficha{position:fixed;left:var(--s);top:50%;transform:translateY(-50%);width:min(320px,calc(100vw - 32px));background:var(--papel);border:3px solid var(--tinta);border-radius:5px;padding:18px 20px 20px;z-index:3;max-height:calc(100vh - 230px);overflow:auto}
 #ficha .arriba{display:flex;gap:10px;align-items:flex-start;margin:-6px -10px 6px 0}
 #ficha h2{font:400 25px/1.12 Reggae,system-ui;margin:8px 0 0;flex:1;text-wrap:balance}
 #ficha p{margin:0 0 10px}#ficha p:last-child{margin:0}
-#ficha .vivo{width:118px;height:88px;border:2.5px solid var(--tinta);border-radius:4px;background:#8fd0e6;margin:0 0 10px}
+#ficha .vivo{float:right;width:104px;height:78px;border:2.5px solid var(--tinta);border-radius:4px;background:#8fd0e6;margin:2px 0 8px 12px}.mar-e{clear:both}
 .acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .acc a,.acc button{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;background:var(--tinta);color:var(--papel);border:0;border-radius:3px;font-weight:700;text-decoration:none}
 .acc .agua-b{background:#12507a;color:#fff}
+
+/* mareas y olas */
+.n0{--n:#8fe3d3}.n1{--n:#cdeb8b}.n2{--n:#ffd35c}.n3{--n:#ff9f66}.n4{--n:#ff7565}
+.alt{font-style:normal;background:var(--n);border-radius:3px;padding:1px 5px;margin-left:3px}
+.chip{background:var(--n);border:2px solid var(--tinta);border-radius:3px;min-width:52px;text-align:center;font-weight:700;font-size:14px;padding:4px 2px;font-variant-numeric:tabular-nums}
+.mar-e{background:var(--n);border:2.5px solid var(--tinta);border-radius:4px;padding:8px 12px;margin:0 0 8px}
+.mar-e b{display:block;font:400 19px/1.15 Reggae,system-ui}.mar-e span{font-size:14px}
+#ficha .marea-l{margin-bottom:8px;font-weight:700;font-size:14.500px}#ficha .ojo{background:#17131f;color:#fffefb;border-radius:3px;padding:7px 11px;font-size:14px}
+.tit{font-weight:700;font-size:13px}
+.barras{display:flex;gap:5px;align-items:flex-end;height:68px;margin:2px 0 8px}.barras div{flex:1;text-align:center;line-height:1}.barras i{display:block;background:var(--n);border:2px solid var(--tinta);border-radius:2px 2px 0 0}.barras small{font-size:11.500px;display:block;margin-top:4px}
+#ficha .nota{margin:0 0 10px;font-size:12.500px;line-height:1.35}
+.cuerpo{overflow:auto;padding:0 14px 6px;overscroll-behavior:contain}.cuerpo .lista{overflow:visible;padding:0;margin:0 -6px}.cuerpo p{margin:0 0 12px;font-size:14px}
+.gran{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:400 18px/1.2 Reggae,system-ui}.gran b{font-weight:400}.gran span{font-size:25px}
+.curva{display:block;width:100%;margin:2px 0 6px;border:2px solid var(--tinta);border-radius:3px;background:#fff}.curva text{font:700 12px Zen,system-ui;fill:var(--tinta)}
 
 #pie{position:fixed;left:var(--s);right:max(16px,env(safe-area-inset-right));bottom:var(--b);display:flex;align-items:center;gap:10px;pointer-events:none;z-index:3}
 #pie>*{pointer-events:auto}
@@ -98,7 +112,7 @@ h1{font-size:clamp(42px,5.6vw,76px);transform:skewX(-6deg)}
 #carga.fin{opacity:0;pointer-events:none}
 
 @media(max-width:1000px) and (min-width:761px){#panel{width:276px}#pie{flex-wrap:wrap;row-gap:7px}}
-@media(max-height:560px) and (min-width:761px){#cats button{min-height:40px;padding-block:2px}#cats{gap:5px}}
+@media(max-height:620px) and (min-width:761px){#cats button{min-height:40px;padding-block:2px}#cats{gap:5px}}
 @media(max-width:760px){
   #derecha{left:0;right:0;top:auto;bottom:calc(var(--b) + 0px);flex-direction:column;align-items:stretch;gap:8px;max-height:58vh}
   #cats{flex-direction:row;gap:7px;overflow-x:auto;padding:2px 16px 4px;scrollbar-width:none}
@@ -112,7 +126,7 @@ h1{font-size:clamp(42px,5.6vw,76px);transform:skewX(-6deg)}
   .con-panel #pie{display:none}
   #ficha{top:auto;transform:none;left:12px;right:12px;width:auto;bottom:calc(var(--b) + 60px);padding:10px 14px 14px;z-index:5}
   .con-ficha #pie{display:none}
-  #ficha h2{font-size:21px}#ficha .vivo{float:right;width:96px;height:72px;margin:0 0 6px 10px}
+  #ficha{max-height:62vh;overflow:auto}#ficha h2{font-size:21px}#ficha .vivo{float:right;width:96px;height:72px;margin:0 0 6px 10px}
   #rotulos button{font-size:12px}#rotulos .grande .ic{width:70px;height:52px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

@@ -4,6 +4,7 @@ export const ICONOS = {
   museos: s('<path d="M6 19 24 8l18 11z" fill="#ffd35c"/><path d="M11 20v16M19.500 20v16M28.500 20v16M37 20v16M6 40h36"/>'),
   comer: s('<path d="M13 6v11a5 5 0 0 0 10 0V6M18 6v36"/><path d="M35 42V6c-6 3-7 11-7 18h7" fill="#ff8d6b"/>'),
   playas: s('<path d="M24 9C13 9 7 17 6 24c4-3 8-3 11 0 3-3 11-3 14 0 3-3 7-3 11 0C41 17 35 9 24 9z" fill="#ff8d6b"/><path d="M24 6v28"/><path class="ola" d="M2 39c4-4 7-4 11 0s7 4 11 0 7-4 11 0 7 4 11 0" stroke="#1d86b8"/>'),
+  olas: s('<path d="M5 22c5-12 17-17 27-11 6 4 6 11 1 12-4 1-7-2-6-5-7-1-11 5-10 12 1 5 5 7 12 7h14V42H5z" fill="#7fd6ee"/><path class="ola" d="M9 36c3-3 6-3 9 0s6 3 9 0 6-3 9 0" stroke="#fff"/>'),
   bus: s('<rect x="7" y="9" width="34" height="27" rx="4" fill="#8fdcb4"/><path d="M7 25h34M24 10v14"/><circle cx="15" cy="37" r="4" fill="#fff"/><circle cx="33" cy="37" r="4" fill="#fff"/>'),
   ver: s('<path d="m24 5 5.600 12.200L43 18.700l-10 9 2.800 13.300L24 34.300 12.200 41 15 27.700l-10-9 13.400-1.500z" fill="#ffd35c"/>'),
   mar: s('<g class="nada"><path d="M6 25c6-10 20-12 29-2l8-6v16l-8-6C26 37 12 35 6 25z" fill="#7fd6ee"/><circle cx="15" cy="23" r="1.600" fill="currentColor"/></g>'),
