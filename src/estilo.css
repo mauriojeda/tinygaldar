@@ -109,6 +109,7 @@ h1{font-size:clamp(42px,5.6vw,76px);transform:skewX(-6deg)}
 #carga b{font:400 64px/1 Reggae,system-ui;transform:skewX(-6deg)}
 #carga i{width:220px;height:14px;border:2.5px solid var(--tinta);background:var(--papel);border-radius:3px;display:block}
 #carga s{display:block;height:100%;width:0;background:var(--acento)}
+.resumen{max-width:60ch;margin:6px 0 0;font-weight:700}
 #carga.fin{opacity:0;pointer-events:none}
 
 @media(max-width:1000px) and (min-width:761px){#panel{width:276px}#pie{flex-wrap:wrap;row-gap:7px}}
